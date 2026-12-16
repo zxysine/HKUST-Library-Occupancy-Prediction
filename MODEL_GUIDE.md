@@ -49,3 +49,17 @@ Floor predictions equal a supplied or predicted total multiplied by five nonnega
 | F7a–c | Boosted log ratios relative to LG1, converted back to shares |
 
 A confirmed closure removes that floor from allocation. Largest-remainder rounding preserves the rounded building total. Model selection used four chronological validation windows in 2025. Continuous hourly outputs are estimates between sparse observations.
+
+## 4. Running archived variants
+
+Use the model command in [the reproduction guide](REPRODUCIBILITY.md) to name a current or legacy version. Current selectors include:
+
+- A1_calendar, A3d_lagged_population and A3d_opening_reference for the archived A3 alternatives.
+- A4 and A4_no_enrollment for the boosted arrival and matched vintage sensitivity.
+- D0, D1_previous, D1, D2, D3a, D3b, D4, D4a, D4b, D5, D5g, D6 and D7. D4a removes shrinkage, D4b retains it, and D5g removes the calendar offset while keeping the same logit design.
+- A3d+D4 or A4+D4 for a fixed crossed arrival–departure comparison. The selected D parameters are identical for both arrival inputs within an evaluation fold.
+- F1a through F7c for true-total or end-to-end allocation. Use a full ID such as A4+D4+F6d to select one upstream total and floor variant.
+
+The early experiment IDs remain accessible with the explicit round stage. For example, the Round 3 observed_academic model fits separate departure probabilities across academic contexts in the earlier data vintage. The historical score named independent in the early scripts is a previously reviewed historical window, not the later manual field test.
+
+An elapsed-time model may add accuracy without identifying individual study durations. D6 and D7 were calibrated on aggregate occupancy and did not improve the main historical reconstruction over the simpler alternatives. F6d uses penalized cubic basis terms; the smoother F6b is retained because the gain from calendar and tensor interactions was small.
