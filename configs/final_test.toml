@@ -1,0 +1,14 @@
+[freeze]
+primary = "A4+D4+F6d"
+controls = ["A4+D4+F6b", "A4+D4+F1a", "A4+D5+F6d", "A3d+D3b+F6d", "A3d+D1+F1a"]
+historical_gate_cutoff = "2026-11-16"
+historical_snapshot_available_hkt = "2026-11-17 02:31:39.247014"
+arrival_fit_end_exclusive = "2025-07-01"
+departure_fit_end_exclusive = "2026-11-17"
+floor_fit_end_exclusive = "2026-01-01"
+timezone = "Asia/Hong_Kong"
+issuance_hour = 0
+lookback_hours = 168
+maximum_anchor_age_hours = 24
+timing_limit_minutes = 30
+frozen_status = "historical candidate only"
