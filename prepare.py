@@ -6,6 +6,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 STAGES = {
+    "round1": ["run"],
+    "round2": ["run"],
+    "round3": ["run", "academic_dates"],
     "a3_20261117": ["run"],
     "departure_20261215": ["run"],
     "factorial_20261215": ["arrival", "departure", "run", "diagnostics"],
@@ -19,7 +22,7 @@ def prepare(destination):
     for folder, modules in STAGES.items():
         prefix = folder.split("_")[0]
         for module in modules:
-            src = ROOT / f"{prefix}_{module}.py"
+            src = ROOT / "src" / "history" / f"{prefix}_{module}.py"
             dest = destination / folder / f"{module}.py"
             compile(src.read_bytes(), src.name, "exec")
             if dest.exists() and dest.read_bytes() != src.read_bytes():
@@ -29,6 +32,9 @@ def prepare(destination):
         dest.parent.mkdir(parents=True, exist_ok=True)
         if not dest.exists():
             copyfile(src, dest)
+    for folder in ("a3_20261117", "departure_20261215", "factorial_20261215", "floor_20261215"):
+        (destination / folder / "results").mkdir(exist_ok=True)
+    (destination / "floor_20261215" / "models").mkdir(exist_ok=True)
     return destination
 
 
@@ -47,7 +53,7 @@ def check(work):
 
     if not __debug__:
         raise RuntimeError("Run checks without Python optimization")
-    a3, initial, combo, floor = STAGES
+    a3, initial, combo, floor = list(STAGES)[-4:]
     baseline = load(a3, "run")
     np.testing.assert_allclose(baseline.duration_weights("D1", 0.5)[:3], [1, 0.5, 0.25])
     assert baseline.metric([10, 20], [13, 19])["MAE"] == 2
@@ -69,8 +75,9 @@ def check(work):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Run synthetic checks")
+    parser.add_argument("--destination", type=Path, default=ROOT / "experiments")
     args = parser.parse_args()
-    work = prepare(ROOT / "experiments")
+    work = prepare(args.destination)
     print(f"Prepared {len(STAGES)} experiment folders under {work}")
     if args.check:
         check(work)

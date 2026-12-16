@@ -38,3 +38,11 @@ __pycache__/
 *.py[cod]
 .DS_Store
 .ipynb_checkpoints/
+.local/
+.pytest_cache/
+.coverage
+*.arrow
+*.db
+*.sqlite*
+*.token
+*.pem
