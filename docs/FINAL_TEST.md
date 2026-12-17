@@ -1,6 +1,14 @@
-# Frozen candidate and future field test
+# Frozen candidate and independent field test
 
-**The final manual field test has not run.** Explicit user authorization is required before opening any manual workbook or export. This protocol does not load either. The preparation phase uses historical model artifacts and synthetic examples only.
+The known-total allocation test ran on 16 December 2026. The independent set contained 27 five-floor rounds across 12 dates. Four previously reviewed rounds were kept separate. Times were nominal.
+
+| Allocation given the observed total | MAE per floor (people) |
+|---|---:|
+| F6d (frozen primary) | 22.51 |
+| F6b | 22.07 |
+| F1a | 44.00 |
+
+No model was reselected. No forecasts with verifiable midnight inputs were available for these rounds. Building-total and end-to-end errors remain unscored. These results do not validate the website reference averages.
 
 ## Freeze the comparison
 

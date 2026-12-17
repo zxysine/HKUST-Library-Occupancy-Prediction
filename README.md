@@ -2,7 +2,9 @@
 
 The project forecasts HKUST Library occupancy at a given Hong Kong local hour. It predicts arrivals, models departures and allocates the result across **1F, G/F, LG1, LG3 and LG4**. A person is the unit of occupancy. Belongings alone add zero people.
 
-**Final manual field test: not run.** The archived records, course materials, fitted weights and manual observations stay in the local research workspace.
+[**Open Library Outlook**](https://hkust-library-forecast.benttide9.chatgpt.site) · [Website maintenance](backend/README.md)
+
+The site shows reference averages where no approved hourly forecast exists. [Independent field evaluation](docs/FINAL_TEST.md) is complete for allocation given the observed total. End-to-end scoring still lacks eligible input vintages. The archived records, course materials, fitted weights and manual observations stay in the local research workspace.
 
 ## Quick check
 
