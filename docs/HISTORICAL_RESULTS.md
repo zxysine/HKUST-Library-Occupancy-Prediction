@@ -23,6 +23,6 @@ All four rows use the exact same 309 dates and clock times, including the same o
 | F6d, observed total | 16.17 | 22.85 | +0.00 |
 | A4+D4+F6d, end to end | 34.85 | 52.61 | -10.82 |
 
-The F6d allocation result conditions on an observed total. The end-to-end result uses the predicted total. The final manual field test has not run.
+The F6d allocation result conditions on an observed total. The end-to-end result uses the predicted total. See the [independent allocation test](FINAL_TEST.md) for the separate field results.
 
 ![Matched floor error aggregates](verified-floor-mae.svg)

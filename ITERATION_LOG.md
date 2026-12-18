@@ -12,4 +12,4 @@ The stages below are reconstructed source archives of prior experiments. Git com
 | A4 / D4–D7 | Replaced ridge with boosted trees and compared richer departure structures | A4+D4 led the normal-opening validation. A4+D5 led the broader historical aggregate. |
 | F1–F7 | Compared 21 allocation methods using rolling 2025 validation | F6d was selected before the 2026 backtest. The portfolio retains F6b and F1a. |
 | Reproduction release | Mapped the original file layout to an isolated runner and verified published comparisons | The verified aggregate tables do not expose input records. |
-| Field test preparation | Defined frozen candidates, a midnight-only forecast interface and a separate opt-in scorer | Synthetic checks passed. The independent manual evaluation remains unrun. |
+| Field test preparation | Defined frozen candidates, a midnight-only forecast interface and a separate opt-in scorer | Synthetic checks passed. [Known-total evaluation](docs/FINAL_TEST.md) covered 27 independent rounds. End-to-end scoring awaits eligible forecasts. |

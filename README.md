@@ -1,42 +1,53 @@
 # HKUST Library Occupancy Prediction
 
-The project forecasts HKUST Library occupancy at a given Hong Kong local hour. It predicts arrivals, models departures and allocates the result across **1F, G/F, LG1, LG3 and LG4**. A person is the unit of occupancy. Belongings alone add zero people.
+**[Open Library Outlook](https://hkust-library-forecast.benttide9.chatgpt.site)** · [Review the mathematics](docs/MATH.md) · [Run the project](docs/RUNNING.md) · [View the field test](docs/FINAL_TEST.md)
 
-[**Open Library Outlook**](https://hkust-library-forecast.benttide9.chatgpt.site) · [Website maintenance](backend/README.md)
+How many people might be in the library when you arrive? This student project estimates occupancy at each hour in Hong Kong time across **1F, G/F, LG1, LG3 and LG4**.
 
-The site shows reference averages where no approved hourly forecast exists. [Independent field evaluation](docs/FINAL_TEST.md) is complete for allocation given the observed total. End-to-end scoring still lacks eligible input vintages. The archived records, course materials, fitted weights and manual observations stay in the local research workspace.
+## Planning a visit
 
-## Quick check
+Pick a date and hour on [Library Outlook](https://hkust-library-forecast.benttide9.chatgpt.site). Select a bar to compare hours. Floor percentages show where visitors are distributed. They cannot tell you how many seats are free.
 
-Use Python 3.13 and install the [pinned dependencies](requirements.txt).
+- **Reference estimate** averages archived model projections for a similar academic period, hour and day type. The current release contains these estimates only.
+- **Midnight forecast** requires a date-specific model run with recent gate data available by 00:00 HKT. The site can display these when supplied.
+- Check [official opening hours](https://library.hkust.edu.hk/open-hours) for closures and exam arrangements.
 
-    python -m venv .venv
-    . .venv/bin/activate
-    python -m pip install -r requirements.txt
-    python prepare.py --check
-    python -m unittest discover -s tests
-    python scripts/final_test.py --synthetic
+## Reviewing the coursework
 
-The quick checks and CI exercise the model contracts using synthetic values. They need no observations, network access or fitted weights.
+| Question | Start here |
+|---|---|
+| What assumptions connect entries, exits and floors? | [Equations](docs/MATH.md) · [Variables and data](docs/DATA_DICTIONARY.md) |
+| Why choose A4 + D4 + F6d? | [Model guide](MODEL_GUIDE.md) · [Iteration log](ITERATION_LOG.md) · [Source](src/history/) |
+| How well did it work? | [Historical results](docs/HISTORICAL_RESULTS.md) · [Independent evaluation](docs/FINAL_TEST.md) |
+| Can I reproduce it? | [Setup and CLI](docs/RUNNING.md) · [Seven-stage replay](REPRODUCIBILITY.md) · [Sources](docs/REFERENCES.md) |
 
-## Reproduce the history
+### Try an example offline
 
-Give the runner the local, authorized archive root containing the historical outputs/ and work/ directories.
+From a downloaded copy, run the following with Python 3.9 or newer. It requires no packages or private inputs.
 
-    python scripts/replay.py --archive "$HKUST_ARCHIVE" --run-dir .local/history
-    python scripts/model.py A4+D4+F6d --run-dir .local/history
+```sh
+python3 examples/outlook.py 2027-02-22 16
+```
 
-The runner preserves the archive, stages inputs using a fixed allowlist and resumes from individually verified checkpoints. The [reproduction guide](REPRODUCIBILITY.md) lists all seven stages and explains how to target one model. [Verified results](docs/HISTORICAL_RESULTS.md) summarize the numerical comparison.
+The bundled reference for 16:00 averages 115 teaching weekdays and gives **1,434 people**. To run the fitted models, follow the [Python 3.13 instructions](docs/RUNNING.md). Raw observations and fitted artifacts stay with the research team.
 
 ## What the errors mean
 
-| 2026 historical normal-opening evaluation on the same 309 snapshots | MAE |
-|---|---:|
-| A4+D4 predicts the five-floor total | 154.83 people per snapshot |
-| F1a allocates the observed total | 40.44 people per floor |
-| F6d allocates the observed total | 16.17 people per floor |
-| A4+D4+F6d predicts the total and then allocates it | 34.85 people per floor |
+| Evaluation | Rounds | Mean absolute error |
+|---|---:|---:|
+| Historical · predict the building total | 309 | 154.83 people |
+| Historical · split an observed total across floors | 309 | 16.17 people per floor |
+| Historical · predict the total and split it across floors | 309 | 34.85 people per floor |
+| Independent field test · split an observed total | 27 | 22.51 people per floor |
 
-F6d was selected using the 2025 rolling validation. F6b remains a simpler allocation comparator. The 16.17 score measures allocation when the total is known. The 34.85 score measures the full forecast on the same observations.
+The 2025 forward validation selected the models. The 2026 historical rows use matched regular-opening observations. Supplying the correct total reduces floor error considerably. The manual test covered 12 dates with no eligible archived midnight forecasts, so it measures allocation only. Website reference averages have no independent accuracy score.
 
-[Models](MODEL_GUIDE.md) · [Iteration log](ITERATION_LOG.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [References](docs/REFERENCES.md) · [Final-test protocol](docs/FINAL_TEST.md)
+![Building occupancy MAE for sixteen combinations. A4 with D4 had the lowest error at 154.83 people.](docs/comparison.svg)
+
+[Compare the floor models](docs/HISTORICAL_RESULTS.md) · [Browse the website code](website/) · [Update the estimates](backend/README.md)
+
+## Project collaborators
+
+[@zxysine](https://github.com/zxysine) · [@jtianap](https://github.com/jtianap)
+
+Independent student project. Consult HKUST Library for official information.

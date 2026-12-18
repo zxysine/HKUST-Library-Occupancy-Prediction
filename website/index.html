@@ -4,6 +4,7 @@
 <header><nav><strong><svg width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 3l13 5 14-5v19l-14 5-13-5zM15 8v18M7 0l8 3 9-3"/></svg>Library Outlook</strong><span>HKUST</span><button id="about">How it works</button></nav></header>
 <main>
 <div class="row"><h1>Library occupancy</h1><div class="inputs"><input type="date" id="day" aria-label="Hong Kong date"><select id="hour" aria-label="Hour in Hong Kong"></select><small>HKT</small></div></div>
+<div class="tools"><button id="today">Today</button><button id="tomorrow">Tomorrow</button><label>Hour <input id="slide" type="range" min="0" max="23"></label></div>
 <section class="hero">
 <svg class="scene" aria-hidden="true" viewBox="0 0 520 230" preserveAspectRatio="xMaxYMax meet">
 <circle cx="383" cy="78" r="57" fill="#ffbc68"/>
@@ -22,10 +23,10 @@
 </section>
 <p id="note" aria-live="polite"></p>
 <div class="cards">
-<section><h2>Hourly outlook</h2><p>Choose a bar to explore an hour</p><div id="plot"></div><div id="axis"></div></section>
+<section><h2>Hourly outlook</h2><p>Choose a bar to explore an hour</p><div id="plot"></div><div id="axis"></div><button id="quiet"></button></section>
 <section><h2>By floor</h2><p id="caption">Share of estimated visitors</p><div id="list"></div></section>
 </div>
-<footer>HKUST student project · Estimates only. Check library opening hours before visiting.</footer>
+<footer><a href="https://library.hkust.edu.hk/open-hours">Check opening hours</a> · <a href="https://github.com/zxysine/HKUST-Library-Occupancy-Prediction">Methods &amp; code</a><br>HKUST student project · Estimates only. Check library opening hours before visiting.</footer>
 </main>
 <dialog id="info"><h2>How it works</h2><p>Reference estimates average archived hourly model projections from 1 January to 16 November 2026 for similar academic periods and weekday or weekend groups. Spring exams can serve as a reference for fall exams. These averages have not been independently tested.</p><p>When available, a midnight forecast replaces the reference for that hour. A4 estimates entries, D4 estimates departures and F6d distributes the total across floors.</p><p>These are estimates of people, not free seats or live counts. Overnight and special opening hours may differ. Floor shares assume five floors unless a closure is confirmed.</p><form method="dialog"><button>Close</button></form></dialog>
 <script src="estimates.js"></script><script src="app.js"></script></html>

@@ -62,7 +62,7 @@ def main():
       "", "| Setup | MAE | RMSE | Bias |","|---|---:|---:|---:|"]
     lines.extend(f"| {label} | {mae:.2f} | {rmse:.2f} | {bias:+.2f} |" for label,mae,rmse,bias in r)
     lines+=["","The F6d allocation result conditions on an observed total. The end-to-end result uses the predicted total. "
-        "The final manual field test has not run.", "", "![Matched floor error aggregates](verified-floor-mae.svg)"]
+        "See the [independent allocation test](FINAL_TEST.md) for the separate field results.", "", "![Matched floor error aggregates](verified-floor-mae.svg)"]
     a.out.write_text("\n".join(lines)+"\n")
     if a.figure:
         import matplotlib

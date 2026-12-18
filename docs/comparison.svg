@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 232" font-family="Arial,sans-serif" fill="#103d38">
+<rect width="880" height="232" rx="14" fill="#f3f7f4"/>
+<text x="22" y="32" font-size="21" font-weight="bold">Total occupancy error · 309 historical rounds</text>
+<text x="22" y="56" font-size="15">Mean absolute error in people. Darker cells indicate lower error.</text>
+<text x="139" y="89" text-anchor="middle">D1</text>
+<text x="23" y="131" font-weight="bold">A3d</text>
+<rect x="94" y="100" width="90" height="50" rx="6" fill="#e0ede9"/>
+<text x="139" y="131" text-anchor="middle" fill="#133831">192.53</text>
+<text x="23" y="187" font-weight="bold">A4</text>
+<rect x="94" y="156" width="90" height="50" rx="6" fill="#e0ede9"/>
+<text x="139" y="187" text-anchor="middle" fill="#133831">189.93</text>
+<text x="235" y="89" text-anchor="middle">D2</text>
+<rect x="190" y="100" width="90" height="50" rx="6" fill="#e0ede9"/>
+<text x="235" y="131" text-anchor="middle" fill="#133831">191.07</text>
+<rect x="190" y="156" width="90" height="50" rx="6" fill="#c6e7dc"/>
+<text x="235" y="187" text-anchor="middle" fill="#133831">184.48</text>
+<text x="331" y="89" text-anchor="middle">D3a</text>
+<rect x="286" y="100" width="90" height="50" rx="6" fill="#e0ede9"/>
+<text x="331" y="131" text-anchor="middle" fill="#133831">192.21</text>
+<rect x="286" y="156" width="90" height="50" rx="6" fill="#e0ede9"/>
+<text x="331" y="187" text-anchor="middle" fill="#133831">188.89</text>
+<text x="427" y="89" text-anchor="middle">D3b</text>
+<rect x="382" y="100" width="90" height="50" rx="6" fill="#a0d6c6"/>
+<text x="427" y="131" text-anchor="middle" fill="#133831">175.80</text>
+<rect x="382" y="156" width="90" height="50" rx="6" fill="#20746a"/>
+<text x="427" y="187" text-anchor="middle" fill="#fff">168.86</text>
+<text x="523" y="89" text-anchor="middle">D4</text>
+<rect x="478" y="100" width="90" height="50" rx="6" fill="#20746a"/>
+<text x="523" y="131" text-anchor="middle" fill="#fff">165.41</text>
+<rect x="478" y="156" width="90" height="50" rx="6" fill="#09554c"/>
+<text x="523" y="187" text-anchor="middle" fill="#fff">154.83</text>
+<text x="619" y="89" text-anchor="middle">D5</text>
+<rect x="574" y="100" width="90" height="50" rx="6" fill="#a0d6c6"/>
+<text x="619" y="131" text-anchor="middle" fill="#133831">173.98</text>
+<rect x="574" y="156" width="90" height="50" rx="6" fill="#20746a"/>
+<text x="619" y="187" text-anchor="middle" fill="#fff">165.75</text>
+<text x="715" y="89" text-anchor="middle">D6</text>
+<rect x="670" y="100" width="90" height="50" rx="6" fill="#e0ede9"/>
+<text x="715" y="131" text-anchor="middle" fill="#133831">186.30</text>
+<rect x="670" y="156" width="90" height="50" rx="6" fill="#c6e7dc"/>
+<text x="715" y="187" text-anchor="middle" fill="#133831">182.74</text>
+<text x="811" y="89" text-anchor="middle">D7</text>
+<rect x="766" y="100" width="90" height="50" rx="6" fill="#e0ede9"/>
+<text x="811" y="131" text-anchor="middle" fill="#133831">187.65</text>
+<rect x="766" y="156" width="90" height="50" rx="6" fill="#c6e7dc"/>
+<text x="811" y="187" text-anchor="middle" fill="#133831">184.10</text>
+</svg>

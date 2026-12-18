@@ -9,7 +9,7 @@ BLOCKED_DIRS = {"data", "models", "results", "outputs", "work", "experiments", "
 SECRET = re.compile(rb"gh[pousr]_[A-Za-z0-9]{25,}|github_pat_[A-Za-z0-9_]{25,}|"
                     rb"AKIA[A-Z0-9]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")
 LOCAL = re.compile(rb"(?:/Users/|/private/tmp/)[A-Za-z0-9_.-]")
-SPECIAL = {".gitignore", "docs/verified-floor-mae.svg"}
+SPECIAL = {".gitignore", "docs/verified-floor-mae.svg", "website/index.html", "website/app.js", "website/style.css", "website/estimates.js", "docs/comparison.svg"}
 
 
 def git(*args):
